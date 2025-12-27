@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky-1U Game Dashboard</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background-color: #000; color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+        
+        /* ផ្នែកខាងលើ (Header) */
+        .header { background: #1a1a1a; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f39c12; }
+        .logo { color: #f39c12; font-weight: bold; font-size: 20px; }
+        
+        /* ផ្ទាំងព័ត៌មានអ្នកប្រើប្រាស់ */
+        .user-card { background: linear-gradient(135deg, #f39c12, #aa6c06); margin: 15px; padding: 20px; border-radius: 15px; color: #000; box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4); }
+        .balance { font-size: 24px; font-weight: bold; margin: 10px 0; }
+
+        /* ប្លង់ហ្គេម (Game Grid) */
+        .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 15px; }
+        .game-item { background: #222; border-radius: 10px; padding: 10px; text-align: center; border: 1px solid #333; }
+        .game-icon { width: 100%; border-radius: 8px; margin-bottom: 5px; }
+        .game-name { font-size: 12px; color: #ccc; }
+
+        /* ម៉ឺនុយខាងក្រោម (Bottom Nav) */
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: #111; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #333; }
+        .nav-item { font-size: 10px; color: #888; text-align: center; }
+        .nav-active { color: #f39c12; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">LUCKY-1U</div>
+        <div style="font-size: 12px;">ភាសាខ្មែរ 🇰🇭</div>
+    </div>
+
+    <div class="user-card">
+        <div style="font-size: 14px; font-weight: bold;">👋 សួស្តី, <span id="user-name">Guest</span></div>
+        <div style="font-size: 12px; margin-top: 5px;">ID: <span id="user-id">000000</span></div>
+        <div style="margin-top: 15px; font-size: 12px;">សមតុល្យសរុប (ទទួលបានហ្វ្រី $10)</div>
+        <div class="balance">$10.00</div>
+    </div>
+
+    <div style="padding-left: 15px; color: #f39c12; font-weight: bold;">ហ្គេមពេញនិយម</div>
+
+    <div class="game-grid">
+        <div class="game-item">
+            <img src="https://placehold.co/100x100/f39c12/white?text=SLOT" class="game-icon">
+            <div class="game-name">Slot Game</div>
+        </div>
+        <div class="game-item">
+            <img src="https://placehold.co/100x100/e74c3c/white?text=CASINO" class="game-icon">
+            <div class="game-name">Casino</div>
+        </div>
+        <div class="game-item">
+            <img src="https://placehold.co/100x100/3498db/white?text=SPORT" class="game-icon">
+            <div class="game-name">កីឡា</div>
+        </div>
+        <div class="game-item">
+            <img src="https://placehold.co/100x100/2ecc71/white?text=FISH" class="game-icon">
+            <div class="game-name">បាញ់ត្រី</div>
+        </div>
+        <div class="game-item">
+            <img src="https://placehold.co/100x100/9b59b6/white?text=LOTTO" class="game-icon">
+            <div class="game-name">ឆ្នោត</div>
+        </div>
+        <div class="game-item">
+            <img src="https://placehold.co/100x100/34495e/white?text=MORE" class="game-icon">
+            <div class="game-name">ផ្សេងៗ</div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item nav-active">🏠<br>ទំព័រដើម</div>
+        <div class="nav-item">💰<br>ដាក់ប្រាក់</div>
+        <div class="nav-item">💳<br>ដកប្រាក់</div>
+        <div class="nav-item">🎧<br>សេវាកម្ម</div>
+    </div>
+
+    <script>
+        // ដំណើរការចាប់យកទិន្នន័យពី Telegram
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        const userInfo = tg.initDataUnsafe.user;
+        if (userInfo) {
+            document.getElementById('user-name').innerText = userInfo.first_name;
+            document.getElementById('user-id').innerText = userInfo.id;
+        }
+    </script>
+</body>
+</html>
